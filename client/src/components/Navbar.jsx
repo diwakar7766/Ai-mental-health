@@ -47,82 +47,81 @@ const Navbar = () => {
                                 </Link>
                             </>
                         ) : (
-                            <div className="relative">
-                                <button 
-                                    onClick={() => setShowUserMenu(!showUserMenu)}
-                                    className="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gray-100 transition-colors"
-                                >
-                                    <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-teal-400 rounded-full flex items-center justify-center text-white font-bold">
-                                        {user?.name?.charAt(0) || 'U'}
-                                    </div>
-                                    <span className="text-sm font-medium text-gray-700">{user?.name}</span>
-                                </button>
+                            {/* Logo */}
+                            <Link to="/" className="flex items-center gap-2 group">
+                                <div className="p-2 bg-gradient-to-br from-blue-500 to-teal-400 rounded-lg group-hover:shadow-lg transition-shadow">
+                                    <Brain className="w-6 h-6 text-white" />
+                                </div>
+                                <span className="text-lg font-bold bg-gradient-to-r from-blue-600 to-teal-500 bg-clip-text text-transparent">
+                                    MindfulAI
+                                </span>
+                            </Link>
 
-                                {showUserMenu && (
-                                    <motion.div
-                                        initial={{ opacity: 0, y: -10 }}
-                                        animate={{ opacity: 1, y: 0 }}
-                                        exit={{ opacity: 0, y: -10 }}
-                                        className="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-xl border border-gray-200 overflow-hidden"
-                                    >
-                                        <div className="px-4 py-3 border-b border-gray-100">
-                                            <p className="text-sm font-semibold text-gray-900">{user?.name}</p>
-                                            <p className="text-xs text-gray-500">{user?.email}</p>
-                                            <p className="text-xs text-blue-600 font-medium mt-1 capitalize">
-                                                {user?.subscriptionTier === 'premium' ? '⭐ Premium Member' : 'Free Plan'}
-                                            </p>
-                                        </div>
-                                        <Link 
-                                            to="/dashboard"
-                                            className="flex items-center gap-2 w-full px-4 py-2 text-gray-700 hover:bg-gray-100 transition-colors"
-                                            onClick={() => setShowUserMenu(false)}
-                                        >
-                                            <User className="w-4 h-4" /> Dashboard
+                            {/* Desktop Menu - moved all sections to right */}
+                            <div className="hidden md:flex items-center flex-1 justify-end space-x-8">
+                                <Link to="/about" className="text-gray-600 hover:text-blue-600 font-medium transition-colors">About</Link>
+                                <Link to="/" className="text-gray-600 hover:text-blue-600 font-medium transition-colors">Home</Link>
+                                <Link to="/features" className="text-gray-600 hover:text-blue-600 font-medium transition-colors">Features</Link>
+                                {/* User Account Section */}
+                                {!isAuthenticated ? (
+                                    <>
+                                        <Link to="/login" className="px-4 py-2 text-blue-600 font-medium hover:bg-blue-50 rounded-lg transition-colors">
+                                            Login
                                         </Link>
-                                        <Link 
-                                            to="/settings"
-                                            className="flex items-center gap-2 w-full px-4 py-2 text-gray-700 hover:bg-gray-100 transition-colors"
-                                            onClick={() => setShowUserMenu(false)}
-                                        >
-                                            <Settings className="w-4 h-4" /> Settings
+                                        <Link to="/register" className="px-4 py-3 bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-lg hover:shadow-lg hover:shadow-blue-500/30 transition-all font-medium">
+                                            Get Started
                                         </Link>
+                                    </>
+                                ) : (
+                                    <div className="relative">
                                         <button 
-                                            onClick={handleLogout}
-                                            className="flex items-center gap-2 w-full px-4 py-2 text-red-600 hover:bg-red-50 transition-colors"
+                                            onClick={() => setShowUserMenu(!showUserMenu)}
+                                            className="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gray-100 transition-colors"
                                         >
-                                            <LogOut className="w-4 h-4" /> Logout
+                                            <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-teal-400 rounded-full flex items-center justify-center text-white font-bold">
+                                                {user?.name?.charAt(0) || 'U'}
+                                            </div>
+                                            <span className="text-sm font-medium text-gray-700">{user?.name}</span>
                                         </button>
-                                    </motion.div>
+                                        {showUserMenu && (
+                                            <motion.div
+                                                initial={{ opacity: 0, y: -10 }}
+                                                animate={{ opacity: 1, y: 0 }}
+                                                exit={{ opacity: 0, y: -10 }}
+                                                className="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-xl border border-gray-200 overflow-hidden"
+                                            >
+                                                <div className="px-4 py-3 border-b border-gray-100">
+                                                    <p className="text-sm font-semibold text-gray-900">{user?.name}</p>
+                                                    <p className="text-xs text-gray-500">{user?.email}</p>
+                                                    <p className="text-xs text-blue-600 font-medium mt-1 capitalize">
+                                                        {user?.subscriptionTier === 'premium' ? '⭐ Premium Member' : 'Free Plan'}
+                                                    </p>
+                                                </div>
+                                                <Link 
+                                                    to="/dashboard"
+                                                    className="flex items-center gap-2 w-full px-4 py-2 text-gray-700 hover:bg-gray-100 transition-colors"
+                                                    onClick={() => setShowUserMenu(false)}
+                                                >
+                                                    <User className="w-4 h-4" /> Dashboard
+                                                </Link>
+                                                <Link 
+                                                    to="/settings"
+                                                    className="flex items-center gap-2 w-full px-4 py-2 text-gray-700 hover:bg-gray-100 transition-colors"
+                                                    onClick={() => setShowUserMenu(false)}
+                                                >
+                                                    <Settings className="w-4 h-4" /> Settings
+                                                </Link>
+                                                <button 
+                                                    onClick={handleLogout}
+                                                    className="flex items-center gap-2 w-full px-4 py-2 text-red-600 hover:bg-red-50 transition-colors"
+                                                >
+                                                    <LogOut className="w-4 h-4" /> Logout
+                                                </button>
+                                            </motion.div>
+                                        )}
+                                    </div>
                                 )}
                             </div>
-                        )}
-                    </div>
-
-                    {/* Mobile Menu Button */}
-                    <div className="md:hidden flex items-center gap-2">
-                        {isAuthenticated && (
-                            <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-teal-400 rounded-full flex items-center justify-center text-white text-sm font-bold">
-                                {user?.name?.charAt(0) || 'U'}
-                            </div>
-                        )}
-                        <button onClick={() => setIsOpen(!isOpen)} className="text-gray-600 p-2">
-                            {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            {/* Mobile Menu */}
-            {isOpen && (
-                <motion.div
-                    initial={{ opacity: 0, y: -20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="md:hidden bg-white border-b border-gray-200"
-                >
-                    <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-                        <Link to="/" className="block px-3 py-2 text-gray-600 hover:bg-blue-50 rounded-md font-medium" onClick={() => setIsOpen(false)}>Home</Link>
-                        <Link to="/pricing" className="block px-3 py-2 text-gray-600 hover:bg-blue-50 rounded-md font-medium" onClick={() => setIsOpen(false)}>Pricing</Link>
-                        <Link to="/features" className="block px-3 py-2 text-gray-600 hover:bg-blue-50 rounded-md font-medium" onClick={() => setIsOpen(false)}>Features</Link>
                         
                         {!isAuthenticated ? (
                             <>
