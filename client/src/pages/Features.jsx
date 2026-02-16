@@ -33,17 +33,6 @@ const features = [
   },
 ];
 
-const premiumFeatures = [
-  'Video calls with licensed therapists',
-  'High-quality voice calling',
-  'Session recordings & notes',
-  'Appointment scheduling',
-  'Advanced mood analytics & reports',
-  'Priority email support',
-  'Unlimited AI chat access',
-  'Export mental health data',
-];
-
 const Features = () => (
   <div className="min-h-screen bg-gradient-to-b from-blue-50 via-white to-gray-50">
     <section className="py-20 bg-white">
@@ -52,30 +41,10 @@ const Features = () => (
           <h2 className="text-4xl font-bold text-gray-900 mb-4">Comprehensive Mental Wellness Tools</h2>
           <p className="text-gray-600 max-w-2xl mx-auto text-lg">Everything you need for better mental health in one secure, beautiful platform.</p>
         </div>
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid ">
           {features.map((f, idx) => (
             <FeatureCard key={idx} {...f} />
           ))}
-        </div>
-      </div>
-    </section>
-    <section className="py-20 bg-gradient-to-r from-blue-50 to-indigo-50">
-      <div className="max-w-7xl mx-auto px-4">
-        <div className="grid md:grid-cols-2 gap-12 items-center">
-          <div>
-            <div className="flex items-center gap-3 mb-6">
-              <h3 className="text-3xl font-bold text-gray-900">Premium Features</h3>
-            </div>
-            <p className="text-gray-600 mb-8 text-lg">Unlock professional mental health support with our premium subscription.</p>
-            <div className="space-y-4">
-              {premiumFeatures.map((feature, idx) => (
-                <div key={idx} className="flex items-center gap-3">
-                  <Check className="w-5 h-5 text-green-500 flex-shrink-0" />
-                  <span className="text-gray-700">{feature}</span>
-                </div>
-              ))}
-            </div>
-          </div>
         </div>
       </div>
     </section>
