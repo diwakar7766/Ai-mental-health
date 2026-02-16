@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import Layout from './components/Layout';
 import LandingPage from './pages/LandingPage';
+import Features from './pages/Features';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
@@ -38,7 +39,7 @@ function App() {
         <Route path="/register" element={<Layout><Register /></Layout>} />
         <Route path="/pricing" element={<Layout><Pricing /></Layout>} />
         <Route path="/about" element={<Layout><LandingPage /></Layout>} />
-        <Route path="/features" element={<Layout><LandingPage /></Layout>} />
+        <Route path="/features" element={<Layout><Features /></Layout>} />
 
         {/* Protected Routes */}
         <Route
