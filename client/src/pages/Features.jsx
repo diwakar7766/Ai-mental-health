@@ -1,4 +1,5 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { MessageCircle, Video, Activity, Shield, Mic, Check } from 'lucide-react';
 
@@ -33,28 +34,40 @@ const features = [
   },
 ];
 
-const Features = () => (
-  <div className="min-h-screen bg-gradient-to-b from-blue-50 via-white to-gray-50">
-    <section className="py-20 bg-white">
-      <div className="max-w-7xl mx-auto px-4">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold text-gray-900 mb-4">Comprehensive Mental Wellness Tools</h2>
-          <p className="text-gray-600 max-w-2xl mx-auto text-lg">Everything you need for better mental health in one secure, beautiful platform.</p>
+const Features = () => {
+  const navigate = useNavigate();
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-blue-50 via-white to-gray-50">
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">Comprehensive Mental Wellness Tools</h2>
+            <p className="text-gray-600 max-w-2xl mx-auto text-lg">Everything you need for better mental health in one secure, beautiful platform.</p>
+          </div>
+          <div className="grid ">
+            {features.map((f, idx) => (
+              <FeatureCard
+                key={idx}
+                {...f}
+                onClick={f.title === 'AI Chat' ? () => navigate('/dashboard') : undefined}
+                clickable={f.title === 'AI Chat'}
+              />
+            ))}
+          </div>
         </div>
-        <div className="grid ">
-          {features.map((f, idx) => (
-            <FeatureCard key={idx} {...f} />
-          ))}
-        </div>
-      </div>
-    </section>
-  </div>
-);
+      </section>
+    </div>
+  );
+};
 
-const FeatureCard = ({ icon, color, title, desc, badge }) => (
+const FeatureCard = ({ icon, color, title, desc, badge, onClick, clickable }) => (
   <motion.div
-    whileHover={{ y: -8 }}
-    className="p-6 bg-white rounded-2xl border border-gray-100 hover:shadow-xl transition-all group"
+    whileHover={{ y: clickable ? -8 : 0 }}
+    className={`p-6 bg-white rounded-2xl border border-gray-100 hover:shadow-xl transition-all group ${clickable ? 'cursor-pointer ring-2 ring-blue-200' : ''}`}
+    onClick={onClick}
+    tabIndex={clickable ? 0 : undefined}
+    role={clickable ? 'button' : undefined}
+    onKeyPress={clickable ? (e) => { if (e.key === 'Enter' || e.key === ' ') onClick(); } : undefined}
   >
     <div className="flex items-start justify-between mb-4">
       <div className={`w-14 h-14 ${color} rounded-xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform`}>
