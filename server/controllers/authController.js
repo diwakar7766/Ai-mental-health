@@ -1,3 +1,31 @@
+// Placeholder/dummy controllers for missing exports
+exports.getUser = (req, res) => {
+    res.status(200).json({ msg: 'getUser placeholder' });
+};
+
+exports.updateProfile = (req, res) => {
+    res.status(200).json({ msg: 'updateProfile placeholder' });
+};
+
+exports.changePassword = (req, res) => {
+    res.status(200).json({ msg: 'changePassword placeholder' });
+};
+
+exports.verifyEmail = (req, res) => {
+    res.status(200).json({ msg: 'verifyEmail placeholder' });
+};
+
+exports.requestPasswordReset = (req, res) => {
+    res.status(200).json({ msg: 'requestPasswordReset placeholder' });
+};
+
+exports.resetPassword = (req, res) => {
+    res.status(200).json({ msg: 'resetPassword placeholder' });
+};
+
+exports.logout = (req, res) => {
+    res.status(200).json({ msg: 'logout placeholder' });
+};
 const User = require('../models/User');
 const Subscription = require('../models/Subscription');
 const bcrypt = require('bcryptjs');
