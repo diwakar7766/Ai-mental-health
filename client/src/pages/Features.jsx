@@ -36,6 +36,13 @@ const features = [
 
 const Features = () => {
   const navigate = useNavigate();
+  // Map feature titles to navigation actions
+  const handleFeatureClick = (title) => {
+    if (title === 'AI Chat') navigate('/dashboard');
+    else if (title === 'Mood Tracking') navigate('/dashboard?tab=mood');
+    else if (title === 'Video Therapy') navigate('/dashboard?tab=video');
+    else if (title === 'Voice Calls') navigate('/dashboard?tab=video');
+  };
   return (
     <div className="min-h-screen bg-gradient-to-b from-blue-50 via-white to-gray-50">
       <section className="py-20 bg-white">
@@ -49,8 +56,8 @@ const Features = () => {
               <FeatureCard
                 key={idx}
                 {...f}
-                onClick={f.title === 'AI Chat' ? () => navigate('/dashboard') : undefined}
-                clickable={f.title === 'AI Chat'}
+                onClick={() => handleFeatureClick(f.title)}
+                clickable={true}
               />
             ))}
           </div>
