@@ -142,13 +142,7 @@ const Login = () => {
                     <Link to="/register" className="text-blue-600 font-semibold hover:underline">
                         Create account
                     </Link>
-                </p>
-            </motion.div>
-        </div>
-    );
-};
 
-export default Login;
 
                 </p>
             </motion.div>
