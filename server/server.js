@@ -28,6 +28,8 @@ app.use('/api/moods', require('./routes/moods'));
 app.use('/api/chat', require('./routes/chat'));
 app.use('/api/video-call', require('./routes/videoCall'));
 app.use('/api/subscription', require('./routes/subscription'));
+app.use('/api/provider', require('./routes/provider'));
+app.use('/api/referral', require('./routes/referral'));
 
 app.get('/', (req, res) => {
     res.send('Mental Health API is running...');

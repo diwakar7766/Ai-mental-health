@@ -32,6 +32,13 @@ const features = [
     desc: 'Talk directly with mental health professionals via secure voice.',
     badge: 'Premium',
   },
+  {
+    icon: <Shield className="w-8 h-8 text-white" />,
+    color: 'bg-yellow-500',
+    title: 'Premium Care Connect',
+    desc: 'Connect with verified hospitals & psychologists across India. Premium users only.',
+    badge: 'Premium',
+  },
 ];
 
 const Features = () => {
@@ -42,6 +49,7 @@ const Features = () => {
     else if (title === 'Mood Tracking') navigate('/dashboard?tab=mood');
     else if (title === 'Video Therapy') navigate('/dashboard?tab=video');
     else if (title === 'Voice Calls') navigate('/dashboard?tab=video');
+    else if (title === 'Premium Care Connect') navigate('/dashboard?tab=premium-care');
   };
   return (
     <div className="min-h-screen bg-gradient-to-b from-blue-50 via-white to-gray-50">

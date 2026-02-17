@@ -20,8 +20,8 @@ const LandingPage = () => {
                             🚀 AI-Powered Mental Wellness Platform
                         </div>
                         <h1 className="text-5xl md:text-6xl font-extrabold text-gray-900 leading-tight">
-                            Your Personal <br />
-                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-teal-500">Mental Clarity</span> Companion
+                            AI For  <br />
+                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-teal-500">Mental Health</span> Companion
                         </h1>
                         <p className="text-xl text-gray-600 max-w-lg">
                             Talk to our empathetic AI, connect with licensed therapists via video/voice, track your mood, and build lasting mental wellness habits. Secure, private, professional.
@@ -64,7 +64,8 @@ const LandingPage = () => {
                         <img
                             src="https://images.unsplash.com/photo-1543269865-cbf427effbad?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
                             alt="Mental Health Illustration"
-                            className="relative rounded-3xl shadow-2xl z-10 w-full max-w-md mx-auto transform hover:scale-105 transition-transform duration-500"
+                            className="relative h-[350px] rounded-3xl shadow-2xl z-10 w-full max-w-md mx-autoFF transform hover:scale-105 transition-all duration-500 ease-in-out"
+
                         />
                     </motion.div>
                 </div>

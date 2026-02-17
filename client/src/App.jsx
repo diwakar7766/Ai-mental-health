@@ -8,6 +8,7 @@ import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
 import Pricing from './pages/Pricing';
 import Settings from './pages/Settings';
+import PremiumCareConnect from './pages/PremiumCareConnect';
 import useAuthStore from './store/authStore';
 
 // Private Route Component
@@ -71,6 +72,17 @@ function App() {
             <Layout>
               <PremiumRoute>
                 <Dashboard />
+              </PremiumRoute>
+            </Layout>
+          }
+        />
+
+        <Route
+          path="/premium-care"
+          element={
+            <Layout>
+              <PremiumRoute>
+                <PremiumCareConnect />
               </PremiumRoute>
             </Layout>
           }

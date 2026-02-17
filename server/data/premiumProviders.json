@@ -1,0 +1,199 @@
+[
+    {
+        "name": "NINE (National Institute of Nursing Education) - PGIMER",
+        "type": "hospital",
+        "specialties": [
+            "Psychiatry",
+            "Clinical Psychology",
+            "Psychiatric Nursing"
+        ],
+        "state": "Chandigarh",
+        "city": "Chandigarh",
+        "district": "Chandigarh",
+        "address": "Madhya Marg, Sector 12, Chandigarh, 160012",
+        "contactInfo": "0172-2747585",
+        "services": [
+            "in-person"
+        ],
+        "verified": true,
+        "rating": 4.8,
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/PGIMER_Chandigarh.jpg/1200px-PGIMER_Chandigarh.jpg",
+        "coordinates": {
+            "lat": 30.7626,
+            "lng": 76.7766
+        }
+    },
+    {
+        "name": "NIMHANS (National Institute of Mental Health and Neuro Sciences)",
+        "type": "hospital",
+        "specialties": [
+            "Psychiatry",
+            "Neurology",
+            "Clinical Psychology"
+        ],
+        "state": "Karnataka",
+        "city": "Bengaluru",
+        "district": "Bengaluru Urban",
+        "address": "Hosur Road, Lakkasandra, Wilson Garden, Bengaluru, Karnataka 560029",
+        "contactInfo": "080-26995000",
+        "services": [
+            "in-person",
+            "teleconsultation"
+        ],
+        "verified": true,
+        "rating": 4.9,
+        "image": "https://nimhans.ac.in/wp-content/uploads/2019/12/NIMHANS-Main-Building.jpg",
+        "coordinates": {
+            "lat": 12.9416,
+            "lng": 77.5981
+        }
+    },
+    {
+        "name": "VIMHANS (Vidyasagar Institute of Mental Health and Neuro and Allied Sciences)",
+        "type": "hospital",
+        "specialties": [
+            "Psychiatry",
+            "Psychology",
+            "Rehabilitation"
+        ],
+        "state": "Delhi",
+        "city": "New Delhi",
+        "district": "South East Delhi",
+        "address": "Nehru Nagar, New Delhi, Delhi 110065",
+        "contactInfo": "011-29834444",
+        "services": [
+            "in-person"
+        ],
+        "verified": true,
+        "rating": 4.5,
+        "image": "https://lh3.googleusercontent.com/p/AF1QipN3yqZ8zYk5wW0xQyV7vJz6uX9t_G8nL8oK4j_H=s680-w680-h510",
+        "coordinates": {
+            "lat": 28.5684,
+            "lng": 77.2520
+        }
+    },
+    {
+        "name": "Fortis Healthcare (Mental Health Department)",
+        "type": "hospital",
+        "specialties": [
+            "Psychiatry",
+            "Counseling",
+            "De-addiction"
+        ],
+        "state": "Haryana",
+        "city": "Gurugram",
+        "district": "Gurugram",
+        "address": "Sector 44, Opposite HUDA City Centre, Gurugram, Haryana 122002",
+        "contactInfo": "0124-4962200",
+        "services": [
+            "in-person",
+            "teleconsultation"
+        ],
+        "verified": true,
+        "rating": 4.6,
+        "image": "https://cdn.fortishealthcare.com/hospitals/banner/1647844079_Gurgaon.jpg",
+        "coordinates": {
+            "lat": 28.4578,
+            "lng": 77.0722
+        }
+    },
+    {
+        "name": "Dr. Sameer Malhotra",
+        "type": "psychologist",
+        "specialties": [
+            "psychotherapy",
+            "stress management",
+            "relationship counseling"
+        ],
+        "state": "Delhi",
+        "city": "New Delhi",
+        "district": "South Delhi",
+        "address": "Max Super Speciality Hospital, Saket, New Delhi",
+        "contactInfo": "011-26515050",
+        "services": [
+            "in-person",
+            "teleconsultation"
+        ],
+        "verified": true,
+        "rating": 4.7,
+        "image": "https://lh3.googleusercontent.com/p/AF1QipMh3x8zYk5wW0xQyV7vJz6uX9t_G8nL8oK4j_H=s680-w680-h510",
+        "coordinates": {
+            "lat": 28.5284,
+            "lng": 77.2110
+        }
+    },
+    {
+        "name": "IHBAS (Institute of Human Behaviour and Allied Sciences)",
+        "type": "hospital",
+        "specialties": [
+            "Psychiatry",
+            "Neurology",
+            "Clinical Psychology"
+        ],
+        "state": "Delhi",
+        "city": "New Delhi",
+        "district": "East Delhi",
+        "address": "Dilshad Garden, New Delhi, Delhi 110095",
+        "contactInfo": "011-22597750",
+        "services": [
+            "in-person"
+        ],
+        "verified": true,
+        "rating": 4.4,
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/IHBAS_New_Delhi.jpg/1200px-IHBAS_New_Delhi.jpg",
+        "coordinates": {
+            "lat": 28.6834,
+            "lng": 77.3110
+        }
+    },
+    {
+        "name": "SCARF (Schizophrenia Research Foundation)",
+        "type": "hospital",
+        "specialties": [
+            "Schizophrenia",
+            "Rehabilitation",
+            "Mental Health Research"
+        ],
+        "state": "Tamil Nadu",
+        "city": "Chennai",
+        "district": "Chennai",
+        "address": "R/7A, North Main Road, Anna Nagar West Extension, Chennai, Tamil Nadu 600101",
+        "contactInfo": "044-26153971",
+        "services": [
+            "in-person",
+            "teleconsultation"
+        ],
+        "verified": true,
+        "rating": 4.7,
+        "image": "https://www.scarfindia.org/wp-content/uploads/2019/08/scarf-logo.png",
+        "coordinates": {
+            "lat": 13.0906,
+            "lng": 80.1916
+        }
+    },
+    {
+        "name": "Dr. Anjali Chhabria",
+        "type": "psychologist",
+        "specialties": [
+            "Depression",
+            "Anxiety",
+            "Relationship Counseling"
+        ],
+        "state": "Maharashtra",
+        "city": "Mumbai",
+        "district": "Mumbai Suburban",
+        "address": "Mind Temple Institute, Juhu, Mumbai",
+        "contactInfo": "022-26280000",
+        "services": [
+            "in-person",
+            "teleconsultation"
+        ],
+        "verified": true,
+        "rating": 4.8,
+        "image": "https://lh3.googleusercontent.com/p/AF1QipMh3x8zYk5wW0xQyV7vJz6uX9t_G8nL8oK4j_H=s680-w680-h510",
+        "coordinates": {
+            "lat": 19.1026,
+            "lng": 72.8284
+        }
+    }
+]
