@@ -24,7 +24,7 @@ const DashboardLayout = ({ children, activeTab, setActiveTab }) => {
             <aside className="w-64 bg-white border-r border-gray-200 hidden md:flex flex-col">
                 <div className="p-6 flex items-center gap-2">
                     <Brain className="w-8 h-8 text-blue-500" />
-                    <span className="text-xl font-bold text-gray-800">MindfulAI</span>
+                    <span className="text-xl font-bold text-gray-800">NeuroVox</span>
                 </div>
 
                 <nav className="flex-1 px-4 space-y-2">
