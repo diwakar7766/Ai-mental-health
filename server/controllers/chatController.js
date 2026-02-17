@@ -1,66 +1,72 @@
 const Chat = require('../models/Chat');
+const OpenAI = require('openai');
 
-// Get Chat History
+const openai = process.env.OPENAI_API_KEY
+  ? new OpenAI({ apiKey: process.env.OPENAI_API_KEY })
+  : null;
+
 exports.getChats = async (req, res) => {
-    try {
-        const chats = await Chat.find({ user: req.user.id }).sort({ createdAt: 1 });
-        res.json(chats);
-    } catch (err) {
-        console.error(err.message);
-        res.status(500).send('Server Error');
-    }
+  try {
+    const chats = await Chat.find({ user: req.user.id }).sort({ createdAt: 1 });
+    res.json(chats);
+  } catch (err) {
+    res.status(500).json({ message: 'Failed to load chats' });
+  }
 };
 
-
-// OpenAI integration
-const { Configuration, OpenAIApi } = require('openai');
-const OPENAI_API_KEY = process.env.OPENAI_API_KEY;
-let openai;
-if (OPENAI_API_KEY) {
-    const configuration = new Configuration({ apiKey: OPENAI_API_KEY });
-    openai = new OpenAIApi(configuration);
-}
-
 exports.sendMessage = async (req, res) => {
-    const { message } = req.body;
-    try {
-        // Save User Message
-        const userMessage = new Chat({
-            user: req.user.id,
-            message,
-            sender: 'user'
+  const { message } = req.body;
+
+  if (!message) {
+    return res.status(400).json({ message: 'Message is required' });
+  }
+
+  try {
+    const userMessage = await Chat.create({
+      user: req.user.id,
+      message,
+      sender: 'user'
+    });
+
+    let aiResponseText = "I'm here to listen and support you.";
+
+    if (openai) {
+      try {
+        const response = await openai.chat.completions.create({
+          model: 'gpt-4o-mini',
+          messages: [
+            {
+              role: 'system',
+              content:
+                'You are a supportive and empathetic mental health assistant. ' +
+                'Do not provide medical diagnosis or emergency advice. ' +
+                'Encourage professional help when appropriate.'
+            },
+            { role: 'user', content: message }
+          ],
+          max_tokens: 120,
+          temperature: 0.7
         });
-        await userMessage.save();
 
-        let aiResponseText = "I'm here to listen and support you.";
-        if (openai) {
-            try {
-                const completion = await openai.createChatCompletion({
-                    model: 'gpt-3.5-turbo',
-                    messages: [
-                        { role: 'system', content: 'You are a supportive, empathetic mental health assistant. Respond with kindness and encouragement.' },
-                        { role: 'user', content: message }
-                    ],
-                    max_tokens: 100
-                });
-                aiResponseText = completion.data.choices[0].message.content.trim();
-            } catch (err) {
-                console.error('OpenAI error:', err.message);
-                aiResponseText = "I'm here to listen and support you.";
-            }
-        }
-
-        // Save AI Response
-        const aiMessage = new Chat({
-            user: req.user.id,
-            message: aiResponseText,
-            sender: 'ai'
-        });
-        await aiMessage.save();
-
-        res.json([userMessage, aiMessage]);
-    } catch (err) {
-        console.error(err.message);
-        res.status(500).send('Server Error');
+        aiResponseText = response.choices[0].message.content.trim();
+      } catch (aiErr) {
+        console.error('OpenAI error:', aiErr.message);
+      }
     }
+
+    const aiMessage = await Chat.create({
+      user: req.user.id,
+      message: aiResponseText,
+      sender: 'ai'
+    });
+
+    res.json({
+      success: true,
+      messages: [userMessage, aiMessage]
+    });
+
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Server error' });
+  }
 };

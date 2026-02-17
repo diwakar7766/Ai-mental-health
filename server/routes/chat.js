@@ -3,14 +3,10 @@ const router = express.Router();
 const auth = require('../middleware/auth');
 const { getChats, sendMessage } = require('../controllers/chatController');
 
-// @route   GET api/chat
-// @desc    Get chat history
-// @access  Private
+// Get chat history
 router.get('/', auth, getChats);
 
-// @route   POST api/chat
-// @desc    Send message & get AI response
-// @access  Private
+// Send message & receive AI response
 router.post('/', auth, sendMessage);
 
 module.exports = router;

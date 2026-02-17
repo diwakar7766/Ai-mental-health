@@ -1,20 +1,37 @@
 import React from 'react';
-import { Card, Button } from 'react-bootstrap';
 
-const PremiumCareConnectCard = ({ onConnect, isPremium }) => (
-  <Card className="premium-care-card">
-    <Card.Body>
-      <Card.Title>
-        Premium Care Connect <span className="premium-badge">Premium</span>
-      </Card.Title>
-      <Card.Text>
-        Connect with verified mental health hospitals & psychologists across India.
-      </Card.Text>
-      <Button variant="primary" onClick={onConnect} disabled={!isPremium}>
+const PremiumCareConnectCard = ({ onConnect, onUpgrade, isPremium }) => {
+  const handleClick = () => {
+    if (isPremium) {
+      onConnect();
+    } else {
+      onUpgrade();
+    }
+  };
+
+  return (
+    <div className="border rounded-lg p-5 shadow-sm">
+      <h3 className="text-lg font-semibold">
+        Premium Care Connect
+        <span className="ml-2 text-xs bg-yellow-400 text-black px-2 py-1 rounded">
+          PREMIUM
+        </span>
+      </h3>
+
+      <p className="text-sm text-gray-600 mt-2">
+        Connect with verified mental health hospitals and psychologists across India.
+      </p>
+
+      <button
+        onClick={handleClick}
+        className={`mt-4 px-4 py-2 rounded text-white ${
+          isPremium ? 'bg-purple-600' : 'bg-gray-400'
+        }`}
+      >
         {isPremium ? 'Connect Now' : 'Upgrade to Premium'}
-      </Button>
-    </Card.Body>
-  </Card>
-);
+      </button>
+    </div>
+  );
+};
 
 export default PremiumCareConnectCard;

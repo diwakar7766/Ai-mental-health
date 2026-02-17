@@ -53,7 +53,7 @@ const Footer = () => {
                         <Link to="/" className="flex items-center gap-2 w-fit">
                             <Brain className="w-8 h-8 text-blue-400" />
                             <span className="text-lg font-bold bg-gradient-to-r from-blue-400 to-teal-400 bg-clip-text text-transparent">
-                                MindfulAI
+                                NeuroVox
                             </span>
                         </Link>
                         <p className="text-sm text-gray-400 leading-relaxed">
