@@ -58,7 +58,7 @@ const ChatInterface = () => {
             // Actually my backend returns [userMsg, aiMsg]. 
             // So I should remove the temp one and add the real ones, or just re-fetch/append.
             // Optimistic update above is good. Let's just append the AI response from result.
-            const aiMsg = res.data[1]; // The second one is AI
+            const aiMsg = res.data.messages[1]; // The second one is AI
             setMessages(prev => [...prev, aiMsg]);
 
         } catch (err) {
@@ -100,8 +100,8 @@ const ChatInterface = () => {
                             className={`flex ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}
                         >
                             <div className={`max-w-[80%] rounded-2xl p-4 ${msg.sender === 'user'
-                                    ? 'bg-blue-500 text-white rounded-tr-none'
-                                    : 'bg-white text-gray-800 shadow-sm border border-gray-100 rounded-tl-none'
+                                ? 'bg-blue-500 text-white rounded-tr-none'
+                                : 'bg-white text-gray-800 shadow-sm border border-gray-100 rounded-tl-none'
                                 }`}>
                                 <p className="leading-relaxed">{msg.message}</p>
                                 <span className={`text-[10px] mt-1 block opacity-70 ${msg.sender === 'user' ? 'text-blue-100' : 'text-gray-400'

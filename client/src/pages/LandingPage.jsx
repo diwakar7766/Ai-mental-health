@@ -5,7 +5,7 @@ import { MessageCircle, Video, Activity, Shield, Mic, Calendar, BarChart3, Users
 
 const LandingPage = () => {
     return (
-        <div className="min-h-screen bg-gradient-to-b from-blue-50 via-white to-gray-50">
+        <div className="min-h-screen via-white to-gray-50">
 
             {/* Hero Section */}
             <section className="pt-20 pb-32 px-4">
@@ -28,11 +28,9 @@ const LandingPage = () => {
                         </p>
                         <div className="flex gap-4 flex-wrap">
                             <Link to="/register" className="px-8 py-4 bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-xl font-semibold shadow-lg shadow-blue-500/30 hover:shadow-xl hover:shadow-blue-500/40 transition-all hover:-translate-y-1 flex items-center gap-2">
-                                Start Free Trial <ArrowRight className="w-5 h-5" />
+                                Get Started <ArrowRight className="w-5 h-5" />
                             </Link>
-                            <Link to="/pricing" className="px-8 py-4 bg-white text-gray-700 border border-gray-300 rounded-xl font-semibold hover:bg-gray-50 transition-colors">
-                                View Pricing
-                            </Link>
+                           
                         </div>
                         <div className="flex gap-6 pt-4">
                             <div>
@@ -99,92 +97,21 @@ const LandingPage = () => {
                             color="bg-blue-500"
                             title="Video Therapy"
                             desc="Connect with licensed therapists for professional counseling sessions."
-                            badge="Premium"
+                            badge="free"
                         />
                         <FeatureCard
                             icon={<Mic className="w-8 h-8 text-white" />}
                             color="bg-pink-500"
                             title="Voice Calls"
                             desc="Talk directly with mental health professionals via secure voice."
-                            badge="Premium"
+                            badge="free"
                         />
                     </div>
                 </div>
             </section>
 
             {/* Premium Features Highlight */}
-            <section className="py-20 bg-gradient-to-r from-blue-50 to-indigo-50">
-                <div className="max-w-7xl mx-auto px-4">
-                    <div className="grid md:grid-cols-2 gap-12 items-center">
-                        <motion.div
-                            initial={{ opacity: 0, x: -30 }}
-                            whileInView={{ opacity: 1, x: 0 }}
-                            viewport={{ once: true }}
-                        >
-                            <div className="flex items-center gap-3 mb-6">
-                                <Crown className="w-8 h-8 text-yellow-500" />
-                                <h3 className="text-3xl font-bold text-gray-900">Premium Features</h3>
-                            </div>
-                            <p className="text-gray-600 mb-8 text-lg">Unlock professional mental health support with our premium subscription.</p>
-
-                            <div className="space-y-4">
-                                {[
-                                    'Video calls with licensed therapists',
-                                    'High-quality voice calling',
-                                    'Session recordings & notes',
-                                    'Appointment scheduling',
-                                    'Advanced mood analytics & reports',
-                                    'Priority email support',
-                                    'Unlimited AI chat access',
-                                    'Export mental health data'
-                                ].map((feature, idx) => (
-                                    <div key={idx} className="flex items-center gap-3">
-                                        <Check className="w-5 h-5 text-green-500 flex-shrink-0" />
-                                        <span className="text-gray-700">{feature}</span>
-                                    </div>
-                                ))}
-                            </div>
-
-                            <Link
-                                to="/pricing"
-                                className="mt-8 inline-flex items-center gap-2 px-6 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition-colors"
-                            >
-                                Explore Plans <ArrowRight className="w-5 h-5" />
-                            </Link>
-                        </motion.div>
-
-                        <motion.div
-                            initial={{ opacity: 0, x: 30 }}
-                            whileInView={{ opacity: 1, x: 0 }}
-                            viewport={{ once: true }}
-                            className="bg-white rounded-2xl p-8 shadow-xl"
-                        >
-                            <div className="text-center mb-8">
-                                <div className="inline-block px-4 py-2 bg-yellow-100 text-yellow-700 rounded-full font-semibold mb-4">
-                                    Most Popular
-                                </div>
-                                <h4 className="text-3xl font-bold text-gray-900 mb-2">Premium</h4>
-                                <div className="flex items-baseline gap-2 justify-center">
-                                    <span className="text-4xl font-bold text-gray-900">$9.99</span>
-                                    <span className="text-gray-600">/month</span>
-                                </div>
-                                <p className="text-gray-600 mt-2">or $99.99/year (save 30%)</p>
-                            </div>
-
-                            <Link
-                                to="/register"
-                                className="w-full block text-center px-6 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition-colors mb-6"
-                            >
-                                Start 7-Day Free Trial
-                            </Link>
-
-                            <div className="text-center text-sm text-gray-500">
-                                No credit card required • Cancel anytime
-                            </div>
-                        </motion.div>
-                    </div>
-                </div>
-            </section>
+           
 
             {/* Why Choose Us */}
             <section className="py-20 bg-white">
@@ -271,11 +198,9 @@ const LandingPage = () => {
                     <p className="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">Join thousands of users who've already improved their mental health with MindfulAI</p>
                     <div className="flex gap-4 justify-center flex-wrap">
                         <Link to="/register" className="px-8 py-4 bg-white text-blue-600 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
-                            Start Free Trial
+                            Get Started
                         </Link>
-                        <Link to="/pricing" className="px-8 py-4 bg-blue-500 text-white border border-white rounded-lg font-semibold hover:bg-blue-700 transition-colors">
-                            View Pricing
-                        </Link>
+                       
                     </div>
                 </div>
             </section>

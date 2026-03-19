@@ -1,7 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { MessageCircle, Video, Activity, Shield, Mic, Check } from 'lucide-react';
+import { MessageCircle, Video, Activity, Shield, Mic, Check,Gamepad2 } from 'lucide-react';
 
 const features = [
   {
@@ -23,21 +23,28 @@ const features = [
     color: 'bg-blue-500',
     title: 'Video Therapy',
     desc: 'Connect with licensed therapists for professional counseling sessions.',
-    badge: 'Premium',
+    badge: 'free',
   },
   {
     icon: <Mic className="w-8 h-8 text-white" />,
     color: 'bg-pink-500',
     title: 'Voice Calls',
     desc: 'Talk directly with mental health professionals via secure voice.',
-    badge: 'Premium',
+    badge: 'free',
+  },
+  {
+    icon: <Gamepad2 className="w-8 h-8 text-white" />,
+    color: 'bg-green-500',
+    title: 'Game Content',
+    desc: 'Connect with verified hospitals & psychologists across India.  users only.',
+    badge: 'free',
   },
   {
     icon: <Shield className="w-8 h-8 text-white" />,
     color: 'bg-yellow-500',
-    title: 'Premium Care Connect',
-    desc: 'Connect with verified hospitals & psychologists across India. Premium users only.',
-    badge: 'Premium',
+    title: ' Care Connect',
+    desc: 'Connect with verified hospitals & psychologists across India. users only.',
+    badge: 'free',
   },
 ];
 

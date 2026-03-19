@@ -33,7 +33,7 @@ const Navbar = () => {
                     {/* Desktop Menu */}
                     <div className="hidden md:flex items-center space-x-8">
                         <Link to="/" className="text-gray-600 hover:text-blue-600 font-medium transition-colors">Home</Link>
-                        <Link to="/pricing" className="text-gray-600 hover:text-blue-600 font-medium transition-colors">Pricing</Link>
+                       
                         <Link to="/features" className="text-gray-600 hover:text-blue-600 font-medium transition-colors">Features</Link>
                         <Link to="/about" className="text-gray-600 hover:text-blue-600 font-medium transition-colors">About</Link>
                         {user?.subscriptionTier === 'premium' && (
