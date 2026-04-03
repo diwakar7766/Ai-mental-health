@@ -10,6 +10,8 @@ import Pricing from './pages/Pricing';
 import Settings from './pages/Settings';
 import PremiumCareConnect from './pages/PremiumCareConnect';
 import useAuthStore from './store/authStore';
+import Contact from './pages/Contact';
+import About from './pages/About';
 
 // Private Route Component
 const PrivateRoute = ({ children }) => {
@@ -39,8 +41,9 @@ function App() {
         <Route path="/login" element={<Layout><Login /></Layout>} />
         <Route path="/register" element={<Layout><Register /></Layout>} />
         <Route path="/pricing" element={<Layout><Pricing /></Layout>} />
-        <Route path="/about" element={<Layout><LandingPage /></Layout>} />
         <Route path="/features" element={<Layout><Features /></Layout>} />
+        <Route path="/about" element={<Layout><About/></Layout>} />
+        <Route path="/contact" element={<Layout><Contact/></Layout>} />
 
         {/* Protected Routes */}
         <Route

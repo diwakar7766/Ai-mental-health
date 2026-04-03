@@ -1,4 +1,4 @@
-# MindfulAI - Professional Mental Wellness Platform
+# NeuroVox - Professional Mental Wellness Platform
 
 A sophisticated, full-stack mental health application with AI support, professional therapist connections, video/voice calling, and advanced analytics.
 
@@ -231,13 +231,14 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 
 ## 🙏 Support
 
-For support, email support@mindfulai.com or open an issue on GitHub.
+For support, email support@neurovox.com or open an issue on GitHub.
 
 ## 👥 Team
 
-Developed with ❤️ by the MindfulAI Team
+Developed with ❤️ by the NeuroVox Team
 
 ---
 
 **Last Updated:** February 2026
 **Version:** 1.0.0
+# Ai-mental-health

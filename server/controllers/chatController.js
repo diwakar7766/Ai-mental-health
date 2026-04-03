@@ -29,6 +29,8 @@ exports.sendMessage = async (req, res) => {
     });
 
     let aiResponseText = "I'm here to listen and support you.";
+    let suggestion = null;
+    let prescription = null;
 
     if (openai) {
       try {
@@ -40,19 +42,32 @@ exports.sendMessage = async (req, res) => {
               content:
                 'You are a supportive and empathetic mental health assistant. ' +
                 'Do not provide medical diagnosis or emergency advice. ' +
-                'Encourage professional help when appropriate.'
+                'Encourage professional help when appropriate. ' +
+                'If the user asks about a mental or physical health issue, provide a supportive suggestion and, if appropriate, a simple over-the-counter prescription (e.g., for headache, suggest paracetamol). ' +
+                'Format your response as JSON with keys: response, suggestion, prescription. If not applicable, set suggestion and prescription to null.'
             },
             { role: 'user', content: message }
           ],
-          max_tokens: 120,
+          max_tokens: 200,
           temperature: 0.7
         });
 
-        aiResponseText = response.choices[0].message.content.trim();
+        // Try to parse JSON from the AI response
+        let aiContent = response.choices[0].message.content.trim();
+        try {
+          const parsed = JSON.parse(aiContent);
+          aiResponseText = parsed.response || aiResponseText;
+          suggestion = parsed.suggestion || null;
+          prescription = parsed.prescription || null;
+        } catch (jsonErr) {
+          // fallback: treat as plain text
+          aiResponseText = aiContent;
+        }
       } catch (aiErr) {
         console.error('OpenAI error:', aiErr.message);
       }
     }
+
 
     const aiMessage = await Chat.create({
       user: req.user.id,
@@ -62,7 +77,9 @@ exports.sendMessage = async (req, res) => {
 
     res.json({
       success: true,
-      messages: [userMessage, aiMessage]
+      messages: [userMessage, aiMessage],
+      suggestion,
+      prescription
     });
 
   } catch (err) {
